@@ -260,13 +260,19 @@ rule-providers:
 
 # 规则配置
 rules:
+  # 本机回环地址 (最高优先级)
   - DOMAIN-SUFFIX,localhost,DIRECT
   - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+  
+  # 家庭内网及 WireGuard 网段
   - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
-  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
-  - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve 
+  
+  # 局域网及代理白名单
+  - RULE-SET,LAN,🚩 国内直连
+  - RULE-SET,ProxyWhitelist,🚩 国内直连
+
   - GEOSITE,CN,DIRECT                   # 国内域名
-  - GEOSITE,geolocation-!cn,🐟 国外代理  # 国外域名
+  - GEOSITE,geolocation-!cn,🐟 国外代理 # 国外域名
   - GEOIP,CN,DIRECT                     # 国内IP
-  - GEOIP,!CN,🐟 国外代理                # 国外IP
+  - GEOIP,!CN,🐟 国外代理               # 国外IP
   - MATCH,DIRECT                        # 以上未匹配

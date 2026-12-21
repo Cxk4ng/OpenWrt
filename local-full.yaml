@@ -554,9 +554,14 @@ rule-providers:
 
 # 规则配置
 rules:
-  # 局域网及本地规则 (最高优先级)
+  # 本机回环地址 (最高优先级)
   - DOMAIN-SUFFIX,localhost,DIRECT
   - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+  
+  # 家庭内网及 WireGuard 网段
+  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+  
+  # 局域网及代理白名单
   - RULE-SET,LAN,🚩 国内直连
   - RULE-SET,ProxyWhitelist,🚩 国内直连
   
